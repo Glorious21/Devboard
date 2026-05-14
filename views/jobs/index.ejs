@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Listings — DevBoard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <span class="navbar-brand">DevBoard</span>
+    <div class="navbar-links">
+      <% if (user) { %>
+        <span class="navbar-user">👋 <%= user.email %></span>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/jobs/new">Post a Job</a>
+        <a href="/auth/logout">Logout</a>
+      <% } else { %>
+        <a href="/auth/login">Login</a>
+        <a href="/auth/signup">Sign Up</a>
+      <% } %>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+
+    <!-- Flash messages -->
+    <% if (success && success.length > 0) { %>
+      <div class="alert alert-success"><%= success[0] %></div>
+    <% } %>
+    <% if (error && error.length > 0) { %>
+      <div class="alert alert-danger"><%= error[0] %></div>
+    <% } %>
+
+    <!-- Page header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 style="font-size: 1.5rem; font-weight: 700;">Job Listings</h1>
+      <a href="/jobs/new" class="btn btn-primary">+ Post a Job</a>
+    </div>
+
+    <!-- Jobs list -->
+    <% if (jobs.length === 0) { %>
+      <div class="empty-state">
+        <p>No jobs listed yet.</p>
+        <a href="/jobs/new" class="btn btn-outline-primary">Post the first job</a>
+      </div>
+
+    <% } else { %>
+      <% jobs.forEach(job => { %>
+        <div class="job-card">
+
+          <h2><a href="/jobs/<%= job.id %>"><%= job.title %></a></h2>
+
+          <p class="job-meta">
+            <%= job.company  || 'Company not listed' %> —
+            <%= job.location || 'Location not listed' %>
+          </p>
+
+          <p class="job-excerpt">
+            <%= job.description.substring(0, 150) %>...
+          </p>
+
+          <div class="d-flex gap-2" style="margin-top: 0.75rem; align-items: center">
+            <span class="badge <%= job.status === 'open' ? 'badge-success' : 'badge-danger' %>">
+              <%= job.status %>
+            </span>
+            <a href="/jobs/<%= job.id %>" class="btn btn-sm btn-outline-primary">
+              View & Apply →
+            </a>
+          </div>
+
+        </div>
+      <% }) %>
+    <% } %>
+
+  </div>
+
+</body>
+</html>

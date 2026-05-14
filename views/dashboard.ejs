@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard — DevBoard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-light bg-white border-bottom px-4">
+    <span class="navbar-brand fw-bold">DevBoard</span>
+    <div class="d-flex align-items-center gap-3">
+      <span class="text-muted">👋 <%= user.email %></span>
+      <a href="/jobs"        class="btn btn-sm btn-outline-primary">Browse Jobs</a>
+      <a href="/jobs/new"    class="btn btn-sm btn-outline-secondary">Post a Job</a>
+      <a href="/auth/logout" class="btn btn-sm btn-outline-danger">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+
+    <!-- Flash messages -->
+    <% if (success && success.length > 0) { %>
+      <div class="alert alert-success"><%= success[0] %></div>
+    <% } %>
+    <% if (error && error.length > 0) { %>
+      <div class="alert alert-danger"><%= error[0] %></div>
+    <% } %>
+
+    <!-- Header -->
+    <h1 class="h4 mb-4">My Dashboard</h1>
+
+    <!-- Stats cards -->
+    <div class="row g-3 mb-5">
+
+      <div class="col-md-4">
+        <div class="card text-center p-4">
+          <p class="text-muted mb-1">Logged in as</p>
+          <p class="fw-bold mb-0"><%= user.email %></p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center p-4">
+          <p class="text-muted mb-1">Total Applications</p>
+          <p class="fw-bold fs-3 mb-0"><%= applications.length %></p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center p-4">
+          <p class="text-muted mb-1">Account Role</p>
+          <p class="fw-bold mb-0 text-primary"><%= user.role %></p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Applications table -->
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-bold">My Applications</span>
+        <a href="/jobs" class="btn btn-sm btn-primary">Browse Jobs</a>
+      </div>
+
+      <div class="card-body p-0">
+        <% if (applications.length === 0) { %>
+
+          <div class="text-center text-muted py-5">
+            <p class="mb-2">You haven't applied to any jobs yet.</p>
+            <a href="/jobs" class="btn btn-outline-primary btn-sm">Browse Jobs</a>
+          </div>
+
+        <% } else { %>
+
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Applied On</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% applications.forEach(app => { %>
+                <tr>
+                  <td><%= app.title %></td>
+                  <td><%= app.company  || '—' %></td>
+                  <td><%= app.location || '—' %></td>
+                  <td>
+                    <span class="badge bg-<%=
+                      app.status === 'accepted' ? 'success' :
+                      app.status === 'rejected' ? 'danger'  :
+                      'warning text-dark' %>">
+                      <%= app.status %>
+                    </span>
+                  </td>
+                  <td><%= new Date(app.created_at).toDateString() %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+
+        <% } %>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

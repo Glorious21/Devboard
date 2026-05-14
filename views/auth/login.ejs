@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Log In</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <span class="navbar-brand">DevBoard</span>
+    <div class="navbar-links">
+      <a href="/jobs">Browse Jobs</a>
+      <a href="/auth/signup">Sign Up</a>
+    </div>
+  </nav>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <h2>Log in</h2>
+
+      <!-- ✅ success flash — shows "Account created! Please log in." -->
+      <% if (success && success.length > 0) { %>
+        <div class="alert alert-success"><%= success[0] %></div>
+      <% } %>
+
+      <!-- error flash — shows "Incorrect password" etc -->
+      <% if (error && error.length > 0) { %>
+        <div class="alert alert-danger"><%= error[0] %></div>
+      <% } %>
+
+      <form action="/auth/login" method="POST">
+
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" name="password" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Log In</button>
+
+      </form>
+
+      <div class="auth-footer">
+        No account? <a href="/auth/signup">Sign up</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

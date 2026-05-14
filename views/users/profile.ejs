@@ -1,0 +1,33 @@
+<!-- views/users/profile.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <span class="navbar-brand">DevBoard</span>
+    <div class="navbar-links">
+      <a href="/jobs">Browse Jobs</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/auth/logout">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <h1 class="mb-4">My Profile</h1>
+
+    <div class="card">
+      <div class="card-body">
+        <p><strong>Email:</strong> <%= user.email %></p>
+        <p><strong>Role:</strong> <%= user.role %></p>
+        <p><strong>Member since:</strong> <%= new Date(user.created_at).toDateString() %></p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

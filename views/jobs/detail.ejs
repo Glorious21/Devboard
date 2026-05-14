@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= job.title %> — DevBoard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <span class="navbar-brand">DevBoard</span>
+    <div class="navbar-links">
+      <% if (user) { %>
+        <span class="navbar-user">👋 <%= user.email %></span>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/auth/logout">Logout</a>
+      <% } else { %>
+        <a href="/auth/login">Login</a>
+        <a href="/auth/signup">Sign Up</a>
+      <% } %>
+    </div>
+  </nav>
+
+  <div class="container py-5" style="max-width: 750px">
+
+    <!-- Flash messages -->
+    <% if (success && success.length > 0) { %>
+      <div class="alert alert-success"><%= success[0] %></div>
+    <% } %>
+    <% if (error && error.length > 0) { %>
+      <div class="alert alert-danger"><%= error[0] %></div>
+    <% } %>
+
+    <a href="/jobs" class="text-muted" style="font-size: 0.9rem">← Back to listings</a>
+
+    <div class="card" style="margin-top: 1rem">
+      <div class="card-body">
+
+        <!-- Job header -->
+        <h1 class="card-title"><%= job.title %></h1>
+
+        <p class="text-muted" style="margin-bottom: 0.25rem">
+          <strong><%= job.company  || 'Company not listed' %></strong>
+          — <%= job.location || 'Location not listed' %>
+        </p>
+
+        <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1.25rem">
+          Posted on <%= new Date(job.created_at).toDateString() %>
+        </p>
+
+        <!-- Status badge -->
+        <span class="badge <%= job.status === 'open' ? 'badge-success' : 'badge-danger' %>">
+          <%= job.status %>
+        </span>
+
+        <hr style="margin: 1.25rem 0">
+
+        <!-- Full description -->
+        <p style="line-height: 1.8; color: #444; white-space: pre-wrap">
+          <%= job.description %>
+        </p>
+
+        <hr style="margin: 1.25rem 0">
+
+        <!-- Action buttons -->
+        <div class="d-flex gap-2" style="align-items: center; flex-wrap: wrap">
+
+          <!-- Apply button — 3 states -->
+          <% if (!user) { %>
+            <!-- not logged in -->
+            <a href="/auth/login" class="btn btn-primary">
+              Login to Apply
+            </a>
+
+          <% } else if (job.status === 'open') { %>
+            <!-- logged in + job is open -->
+            <form action="/jobs/<%= job.id %>/apply" method="POST">
+              <button type="submit" class="btn btn-primary">
+                Apply Now
+              </button>
+            </form>
+
+          <% } else { %>
+            <!-- job is closed -->
+            <button class="btn btn-secondary" disabled>
+              Position Closed
+            </button>
+          <% } %>
+
+          <!-- Back button -->
+          <a href="/jobs" class="btn btn-outline-primary">
+            Back to Listings
+          </a>
+
+          <!-- Delete button — only show to the person who posted it -->
+          <% if (user && job.user_id === user.id) { %>
+            <form action="/jobs/<%= job.id %>?_method=DELETE" method="POST"
+              style="margin-left: auto">
+              <button type="submit" class="btn btn-danger btn-sm"
+                onclick="return confirm('Delete this job?')">
+                Delete Job
+              </button>
+            </form>
+          <% } %>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
